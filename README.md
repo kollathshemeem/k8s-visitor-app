@@ -1,16 +1,8 @@
-# Multi-Tier Node.js + Redis Visitor App on Kubernetes
+# Visitor Counter App on Kubernetes
 
-A real-world DevOps project demonstrating Git branching workflows, non-root Docker containerization, and high-availability Kubernetes orchestration.
+Containerized Node.js and Redis web application deployed on Kubernetes with persistent storage and secrets management.
 
-## Architecture
-- **Frontend/API:** Node.js (Express) running 3 replicas behind a `NodePort` Service (`30090`).
-- **Database:** Redis (`7-alpine`) deployed internally via a `ClusterIP` Service (`redis-service`).
-- **Configuration:** Externalized via Kubernetes `ConfigMap` (`visitor-app-config`).
-- **Resilience:** Configured with resource requests/limits, HTTP `/health` liveness probes, self-healing pods, and zero-downtime rolling updates.
-
-## Quick Start
-```bash
-kubectl create namespace visitor-prod
-kubectl apply -f k8s/ -n visitor-prod
-curl \$(minikube ip):30090
-```
+## Stack & Features
+- **App Tier:** 3 Node.js replicas behind NodePort `30090` with `/health` probes.
+- **Data Tier:** Redis (`7-alpine`) backed by a `1Gi` `PersistentVolumeClaim` (`redis-pvc`).
+- **Security:** Non-root container user and Kubernetes `Secret` (`redis-secret`) authentication.
