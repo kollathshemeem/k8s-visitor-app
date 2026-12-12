@@ -14,12 +14,18 @@ spec:
     spec:
       containers:
         - name: visitor-app
-          image: muhammedshemeem/visitor-app:v2
+          image: muhammedshemeem/visitor-app:v3
           ports:
             - containerPort: 3000
           envFrom:
             - configMapRef:
                 name: visitor-app-config
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-secret
+                  key: REDIS_PASSWORD
           resources:
             requests:
               cpu: "100m"
