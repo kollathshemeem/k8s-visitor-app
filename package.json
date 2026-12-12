@@ -1,0 +1,13 @@
+{
+  "name": "k8s-visitor-app",
+  "version": "1.0.0",
+  "description": "Multi-tier Node.js + Redis visitor counter app",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "redis": "^4.6.12"
+  }
+}
